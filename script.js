@@ -1,3 +1,8 @@
+// Set your real repository URL here (used by both links)
+const REPO_URL = "https://github.com/YOUR-USERNAME/lead-predictor";
+document.getElementById("repoLink").href = REPO_URL;
+document.querySelector("footer a").href = REPO_URL;
+
 const T = {
   en:{tLang:"Language",tCur:"Currency",tStart:"Campaign start",tEnd:"Campaign end",tRev:"Total revenue",tAov:"Avg. order value",
       tChart:"Funnel growth by month",tLr:"Lead response rate",tPr:"Prospect response rate",
@@ -67,6 +72,7 @@ function translate(){
   const cur = $("cur").value;
   $("tRev").textContent += " (" + cur + ")";
   $("tAov").textContent += " (" + cur + ")";
+  $("repoLink").textContent = t.repo;
   document.documentElement.lang = $("lang").value;
   render();
 }
