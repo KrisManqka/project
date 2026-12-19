@@ -1,3 +1,11 @@
+const T = {
+  en:{tLang:"Language",tCur:"Currency",tStart:"Campaign start",tEnd:"Campaign end",tRev:"Total revenue",tAov:"Avg. order value",
+      tChart:"Funnel growth by month",tLr:"Lead response rate",tPr:"Prospect response rate",
+      P:"Prospects",L:"Leads",C:"Customers",month:"Month",people:"people",repo:"GitHub repository"},
+  bg:{tLang:"Език",tCur:"Валута",tStart:"Начало на кампанията",tEnd:"Край на кампанията",tRev:"Общ оборот",tAov:"Средна стойност на поръчката",
+      tChart:"Растеж на фунията по месеци",tLr:"Процент отговори от потенциални клиенти",tPr:"Процент отговори от контакти",
+      P:"Контакти",L:"Потенциални клиенти",C:"Клиенти",month:"Месец",people:"души",repo:"GitHub хранилище"}
+};
 const $ = id => document.getElementById(id);
 const tip = $("tip");
 
@@ -18,8 +26,9 @@ function monthsBetween(){
 }
 
 function render(){
-  const {customers, leads, prospects} = calc();
+  const t = T[$("lang").value], {customers, leads, prospects} = calc();
   const lr = +$("lr").value, pr = +$("pr").value;
+
   $("nP").textContent = prospects; $("nL").textContent = leads; $("nC").textContent = customers;
   const pl = prospects ? leads*100/prospects : 0, pc = prospects ? customers*100/prospects : 0;
   $("pL").textContent = Math.round(pl) + "%"; $("pC").textContent = Math.round(pc) + "%";
@@ -42,12 +51,27 @@ function render(){
       tip.style.display = "block";
       tip.style.left = (ev.clientX - r.left + 12) + "px";
       tip.style.top = (ev.clientY - r.top - 10) + "px";
-      tip.innerHTML = `Month #${i}<br>Prospects: ${p}<br>Leads: ${l}<br>Customers: ${c}`;
+      tip.innerHTML = `${t.month} #${i}<br>${t.P}: ${p}<br>${t.L}: ${l}<br>${t.C}: ${c}`;
     });
     bar.addEventListener("mouseleave", () => tip.style.display = "none");
     box.appendChild(row);
   }
 }
 
+function translate(){
+  const t = T[$("lang").value];
+  ["tLang","tCur","tStart","tEnd","tRev","tAov","tChart","tLr","tPr"].forEach(k => $(k).textContent = t[k]);
+  ["sP","lgP"].forEach(k => $(k).textContent = t.P);
+  ["sL","lgL"].forEach(k => $(k).textContent = t.L);
+  ["sC","lgC"].forEach(k => $(k).textContent = t.C);
+  const cur = $("cur").value;
+  $("tRev").textContent += " (" + cur + ")";
+  $("tAov").textContent += " (" + cur + ")";
+  document.documentElement.lang = $("lang").value;
+  render();
+}
+
 ["start","end","rev","aov","lr","pr"].forEach(id => $(id).addEventListener("input", render));
-render();
+$("lang").addEventListener("change", translate);
+$("cur").addEventListener("change", translate);
+translate();
