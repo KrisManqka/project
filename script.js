@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const tip = $("tip");
 
 function calc(){
   const rev = +$("rev").value || 0, aov = +$("aov").value || 1;
@@ -33,6 +34,15 @@ function render(){
       <i class="p" style="width:${prospects ? p/prospects*100 : 0}%"></i>
       <i class="l" style="width:${prospects ? l/prospects*100 : 0}%"></i>
       <i class="c" style="width:${prospects ? c/prospects*100 : 0}%"></i></div>`;
+    const bar = row.querySelector(".bar");
+    bar.addEventListener("mousemove", ev => {
+      const r = $("bars").parentElement.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = (ev.clientX - r.left + 12) + "px";
+      tip.style.top = (ev.clientY - r.top - 10) + "px";
+      tip.innerHTML = `Month #${i}<br>Prospects: ${p}<br>Leads: ${l}<br>Customers: ${c}`;
+    });
+    bar.addEventListener("mouseleave", () => tip.style.display = "none");
     box.appendChild(row);
   }
 }
