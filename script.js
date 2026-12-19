@@ -1,5 +1,5 @@
 // Set your real repository URL here (used by both links)
-const REPO_URL = "https://github.com/YOUR-USERNAME/lead-predictor";
+const REPO_URL = "https://github.com/KrisManqka/project";
 document.getElementById("repoLink").href = REPO_URL;
 document.querySelector("footer a").href = REPO_URL;
 
