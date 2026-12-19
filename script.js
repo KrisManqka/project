@@ -19,10 +19,12 @@ function monthsBetween(){
 
 function render(){
   const {customers, leads, prospects} = calc();
+  const lr = +$("lr").value, pr = +$("pr").value;
   $("nP").textContent = prospects; $("nL").textContent = leads; $("nC").textContent = customers;
   const pl = prospects ? leads*100/prospects : 0, pc = prospects ? customers*100/prospects : 0;
   $("pL").textContent = Math.round(pl) + "%"; $("pC").textContent = Math.round(pc) + "%";
   $("bL").style.width = pl + "%"; $("bC").style.width = pc + "%";
+  $("vLr").textContent = lr.toFixed(2) + "%"; $("vPr").textContent = pr.toFixed(2) + "%";
 
   const n = monthsBetween(), box = $("bars");
   box.innerHTML = "";
@@ -47,5 +49,5 @@ function render(){
   }
 }
 
-["start","end","rev","aov"].forEach(id => $(id).addEventListener("input", render));
+["start","end","rev","aov","lr","pr"].forEach(id => $(id).addEventListener("input", render));
 render();
