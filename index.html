@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadPredictor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><b>Lead</b><span>Predictor</span></div>
+</header>
+
+<main>
+  <aside class="panel">
+    <label for="lang" id="tLang">Language</label>
+    <select id="lang"><option value="en">English</option><option value="bg">Български</option></select>
+    <label for="cur" id="tCur">Currency</label>
+    <select id="cur"><option value="$">$ US Dollar</option><option value="€">€ Euro</option><option value="лв.">лв. Lev</option></select>
+    <label for="start" id="tStart">Campaign start</label>
+    <input type="date" id="start" value="2026-05-08">
+    <label for="end" id="tEnd">Campaign end</label>
+    <input type="date" id="end" value="2026-11-04">
+    <label for="rev" id="tRev">Total revenue</label>
+    <input type="number" id="rev" value="10000" min="0">
+    <label for="aov" id="tAov">Avg. order value</label>
+    <input type="number" id="aov" value="1000" min="1">
+  </aside>
+
+  <div class="content">
+    <div class="top">
+      <section class="panel chart">
+        <h2 id="tChart">Funnel growth by month</h2>
+        <div id="bars"></div>
+        <div class="legend">
+          <span style="--k:#3b4d78" id="lgP">Prospects</span>
+          <span style="--k:#7aa2f7" id="lgL">Leads</span>
+          <span style="--k:#4fd1c5" id="lgC">Customers</span>
+        </div>
+        <div id="tip"></div>
+      </section>
+      <section class="stats">
+        <div class="stat"><div class="h"><span id="sP">Prospects</span><span>100%</span></div><div class="n" id="nP">0</div><div class="track"><div id="bP" style="width:100%"></div></div></div>
+        <div class="stat"><div class="h"><span id="sL">Leads</span><span id="pL">0%</span></div><div class="n" id="nL">0</div><div class="track"><div id="bL"></div></div></div>
+        <div class="stat"><div class="h"><span id="sC">Customers</span><span id="pC">0%</span></div><div class="n" id="nC">0</div><div class="track"><div id="bC"></div></div></div>
+      </section>
+    </div>
+
+    <section class="panel sliders">
+      <div class="sl">
+        <div><label for="lr" id="tLr" style="margin:0">Lead response rate</label><span id="vLr">40.00%</span></div>
+        <input type="range" id="lr" min="1" max="100" step="0.5" value="40">
+      </div>
+      <div class="sl">
+        <div><label for="pr" id="tPr" style="margin:0">Prospect response rate</label><span id="vPr">20.00%</span></div>
+        <input type="range" id="pr" min="1" max="100" step="0.5" value="20">
+      </div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
